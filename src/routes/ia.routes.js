@@ -12,7 +12,8 @@ router.post(
   roleMiddleware,
   [
     body('nombre').notEmpty().withMessage('El nombre del producto es requerido.'),
-    body('caracteristicas').notEmpty().withMessage('Las características son requeridas.'),
+    body('caracteristicas').optional({ checkFalsy: true }).isString(),
+    body('imagen').optional({ checkFalsy: true }).isString(),
   ],
   descripcion
 );
